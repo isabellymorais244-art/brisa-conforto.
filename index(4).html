@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Brisa & Conforto — ventilação e climatização para sua casa.">
+<title>Brisa & Conforto | Loja virtual</title>
+<style>
+:root{--navy:#123c46;--teal:#1f6870;--mint:#e8f3ef;--ink:#183238;--muted:#66777a;--paper:#f7f9f7;--line:#e2e9e6;--white:#fff;--orange:#ef9b52}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}
+.top{background:var(--navy);color:#fff;text-align:center;padding:9px 14px;font-size:13px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.head{max-width:1180px;margin:auto;padding:17px 22px;display:flex;align-items:center;gap:24px}
+.brand{font-weight:900;font-size:22px;letter-spacing:-.8px;color:var(--navy);white-space:nowrap}.brand span{color:var(--teal)}
+.search{flex:1;display:flex;background:#f2f6f4;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.search input{border:0;background:transparent;padding:12px 14px;outline:0;width:100%}.search button{background:var(--teal);color:#fff;padding:0 18px}
+.head-actions{display:flex;gap:10px}.head-actions button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;color:var(--navy);font-weight:700}
+nav{max-width:1180px;margin:auto;padding:0 22px 13px;display:flex;gap:22px;flex-wrap:wrap}nav a{color:var(--muted);font-size:13px;text-decoration:none;font-weight:700}
+main{max-width:1180px;margin:auto;padding:28px 22px}
+.hero{background:linear-gradient(115deg,#123c46,#1d6970);border-radius:22px;padding:48px;color:white;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;overflow:hidden;min-height:280px}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#bfe2d8;font-weight:800}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.02;letter-spacing:-2px;margin:13px 0}.hero p{color:#e1efea;max-width:460px;line-height:1.6}.cta{background:#fff;color:var(--navy);padding:13px 19px;border-radius:10px;font-weight:800;margin-top:10px}
+.hero-art{font-size:120px;text-align:center;filter:drop-shadow(0 18px 16px #09272c66)}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 34px}.benefit{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;display:flex;gap:12px;align-items:center}.benefit b{display:block;font-size:13px}.benefit small{color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 0 17px}.section-head h2{margin:0;font-size:27px;letter-spacing:-.8px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}.filters select,.filters input{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}.product:hover{transform:translateY(-3px);box-shadow:0 12px 30px #163b4412}
+.product-visual{height:180px;background:linear-gradient(145deg,#edf5f1,#dcebe5);display:grid;place-items:center;font-size:76px;position:relative}.tag{position:absolute;left:12px;top:12px;background:#fff;color:var(--teal);font-size:10px;font-weight:900;padding:6px 8px;border-radius:30px}
+.product-info{padding:15px;display:flex;flex-direction:column;flex:1}.category{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--teal);font-weight:900}.product h3{font-size:15px;line-height:1.35;margin:7px 0;color:var(--ink)}.spec{font-size:12px;color:var(--muted);min-height:32px}.price{font-size:22px;font-weight:900;margin:12px 0 2px}.install{font-size:11px;color:var(--muted);margin-bottom:12px}.add{background:var(--navy);color:white;border-radius:9px;padding:11px;font-weight:800;margin-top:auto}.add:hover{background:var(--teal)}
+.notice{margin:28px 0;background:var(--mint);border-radius:14px;padding:19px;color:var(--navy);font-size:13px;line-height:1.6}
+footer{background:#102f37;color:#e9f3ef;margin-top:50px;padding:38px 22px}.foot{max-width:1180px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.foot p,.foot a{color:#c2d6d1;font-size:13px;line-height:1.7}.foot a{display:block;text-decoration:none}.foot h3{font-size:14px}
+.whatsapp{position:fixed;right:20px;bottom:20px;background:#20b765;color:white;border-radius:50px;padding:14px 18px;font-weight:900;text-decoration:none;box-shadow:0 8px 24px #0003;z-index:8}
+.overlay{display:none;position:fixed;inset:0;background:#0a2229a8;z-index:10;justify-content:flex-end}.overlay.show{display:flex}.drawer{background:#fff;width:min(460px,100%);height:100%;padding:24px;overflow:auto;box-shadow:-10px 0 30px #0002}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.x{background:#edf3f0;border-radius:8px;padding:8px 12px}.cart-row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}.cart-row small{display:block;color:var(--muted);margin-top:5px}.qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qty button{background:#edf3f0;border-radius:6px;padding:4px 9px}.total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;padding:20px 0}.primary{width:100%;background:var(--teal);color:#fff;padding:14px;border-radius:10px;font-weight:900}.secondary{width:100%;background:#edf3f0;color:var(--navy);padding:12px;border-radius:10px;font-weight:800;margin-top:9px}
+.modal{display:none;position:fixed;inset:0;background:#0a2229a8;z-index:12;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.modal-card{background:#fff;border-radius:18px;padding:24px;width:min(520px,100%);max-height:90vh;overflow:auto}.modal-card h2{margin-top:0}.field{display:block;margin:13px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:6px}.field input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px}.pixbox{background:#f0f6f3;border-radius:12px;padding:14px;overflow-wrap:anywhere;font-size:13px;margin:12px 0}.admin-link{opacity:.65;font-size:11px}
+.empty{padding:30px;text-align:center;color:var(--muted);grid-column:1/-1}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding:32px}.hero-art{display:none}.benefits{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.head{flex-wrap:wrap;gap:12px}.search{order:3;flex-basis:100%}}
+@media(max-width:480px){main{padding:18px 14px}.head{padding:14px}.brand{font-size:19px}.head-actions button{font-size:12px;padding:9px}.grid{gap:10px}.product-visual{height:135px;font-size:58px}.product-info{padding:11px}.product h3{font-size:13px}.price{font-size:18px}.hero h1{font-size:36px}.foot{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top">Conforto para sua casa • Atendimento pelo WhatsApp</div>
+<header>
+  <div class="head">
+    <div class="brand">BRISA <span>&</span> CONFORTO</div>
+    <div class="search"><input id="search" placeholder="O que você está procurando?" aria-label="Buscar produtos"><button onclick="renderProducts()">Buscar</button></div>
+    <div class="head-actions"><button onclick="openCart()">🛒 Carrinho <span id="cartCount">0</span></button></div>
+  </div>
+  <nav><a href="#inicio">INÍCIO</a><a href="#produtos">VENTILADORES</a><a href="#produtos">CLIMATIZADORES</a><a href="#atendimento">ATENDIMENTO</a></nav>
+</header>
+<main id="inicio">
+  <section class="hero">
+    <div><div class="eyebrow">Bem-vindo à Brisa & Conforto</div><h1>Mais frescor.<br>Mais conforto.</h1><p>Encontre soluções de ventilação e climatização para deixar seus ambientes mais agradáveis.</p><button class="cta" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Ver produtos →</button></div>
+    <div class="hero-art" aria-hidden="true">❄️</div>
+  </section>
+  <section class="benefits">
+    <div class="benefit"><span>🚚</span><div><b>Entrega a combinar</b><small>Consulte opções para seu CEP</small></div></div>
+    <div class="benefit"><span>🔒</span><div><b>Compra com atendimento</b><small>Suporte pelo WhatsApp</small></div></div>
+    <div class="benefit"><span>💠</span><div><b>Pagamento via Pix</b><small>Instruções no fechamento do pedido</small></div></div>
+  </section>
+  <section id="produtos">
+    <div class="section-head"><div><h2>Nossos produtos</h2><p>Escolha a opção ideal para seu ambiente.</p></div></div>
+    <div class="filters">
+      <select id="category" onchange="renderProducts()"><option value="">Todas as categorias</option><option>Ventilador de mesa</option><option>Ventilador de coluna</option><option>Ventilador de teto</option><option>Climatizador</option></select>
+      <select id="sort" onchange="renderProducts()"><option value="featured">Mais relevantes</option><option value="low">Menor preço</option><option value="high">Maior preço</option></select>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+  <div class="notice"><b>Informação importante:</b> os produtos exibidos são gerenciados pelo painel administrativo. Os produtos, preços e condições exibidos são ilustrativos e devem ser revisados/substituídos antes de divulgar a loja e aceitar pedidos reais. O prazo e o valor do frete precisam ser confirmados para cada pedido.</div>
+</main>
+<footer id="atendimento"><div class="foot">
+  <div><div class="brand" style="color:white">BRISA <span>&</span> CONFORTO</div><p>Ventilação e climatização para sua casa. Conte com nosso atendimento para tirar dúvidas e consultar disponibilidade.</p></div>
+  <div><h3>ATENDIMENTO</h3><a id="footerWhats" href="#" target="_blank" rel="noopener">Fale pelo WhatsApp</a><p>Segunda a sábado, consulte disponibilidade.</p></div>
+  <div><h3>INFORMAÇÕES</h3><a href="#produtos">Produtos</a><a href="#atendimento">Contato</a><a href="#" onclick="openAdmin();return false" class="admin-link">Área administrativa</a></div>
+</div></footer>
+<a class="whatsapp" id="whatsappFloat" href="#" target="_blank" rel="noopener">☏ WhatsApp</a>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+ <aside class="drawer"><div class="drawer-head"><h2>Seu carrinho</h2><button class="x" onclick="closeCart()">Fechar ✕</button></div><div id="cartItems"></div><div class="total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div><button class="primary" onclick="openCheckout()">Finalizar pedido</button><button class="secondary" onclick="closeCart()">Continuar comprando</button></aside>
+</div>
+<div class="modal" id="checkoutModal"><div class="modal-card"><div class="drawer-head"><h2>Finalizar pedido</h2><button class="x" onclick="closeCheckout()">✕</button></div>
+ <div class="field"><label>Seu nome</label><input id="customerName" placeholder="Nome completo"></div>
+ <div class="field"><label>WhatsApp para contato</label><input id="customerPhone" placeholder="(11) 99999-9999"></div>
+ <div class="field"><label>CEP de entrega</label><input id="customerCep" placeholder="00000-000"></div>
+ <div class="field"><label>Endereço e complemento</label><input id="customerAddress" placeholder="Rua, número, bairro e complemento"></div>
+ <p style="font-size:13px;color:#66777a">Após preencher, você poderá enviar o resumo do pedido pelo WhatsApp e receber as instruções para pagamento Pix. O pedido não será confirmado automaticamente.</p>
+ <button class="primary" onclick="sendOrder()">Enviar pedido pelo WhatsApp</button>
+ <button class="secondary" onclick="closeCheckout()">Voltar ao carrinho</button>
+</div></div>
+
+<script>
+const WHATSAPP = "5511921359879";
+const money = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+let products = [];
+let cart = [];
+async function loadProducts(){
+ const grid=document.getElementById("productGrid");grid.innerHTML='<div class="empty">Carregando produtos...</div>';
+ try{const response=await fetch("/api/products");if(!response.ok)throw new Error();
+ const rows=await response.json();products=rows.map(p=>({id:p.id,name:p.name,category:p.category,price:p.price_cents/100,stock:p.stock,spec:p.description||"Consulte detalhes",emoji:"🌀",tag:"Disponível"}));renderProducts();
+ }catch(e){grid.innerHTML='<div class="empty">Não foi possível carregar os produtos. Tente novamente.</div>';}
+}
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase(),cat=document.getElementById("category").value,sort=document.getElementById("sort").value;
+ let list=products.filter(p=>(!cat||p.category===cat)&&(!q||(p.name+" "+p.category+" "+p.spec).toLowerCase().includes(q)));
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ const grid=document.getElementById("productGrid");
+ grid.innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-visual"><span class="tag">${p.tag}</span>${p.emoji}</div><div class="product-info"><div class="category">${escapeHtml(p.category)}</div><h3>${escapeHtml(p.name)}</h3><div class="spec">${escapeHtml(p.spec)}</div><div class="price">${money(p.price)}</div><div class="install">${p.stock} unidade(s) em estoque</div><button class="add" onclick="addToCart(${p.id})">Adicionar ao carrinho</button></div></article>`).join(""):'<div class="empty">Nenhum produto disponível. Cadastre produtos no painel administrativo.</div>';
+}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;const item=cart.find(x=>x.id===id);if((item?item.qty:0)>=p.stock){alert("Quantidade maior que o estoque disponível.");return;}if(item)item.qty++;else cart.push({...p,qty:1});updateCart();openCart();}
+function updateCart(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("cartTotal").textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cart-row"><div><b>${escapeHtml(x.name)}</b><small>${money(x.price)} cada</small><div class="qty"><button onclick="changeQty(${x.id},-1)">−</button>${x.qty}<button onclick="changeQty(${x.id},1)">+</button></div></div><b>${money(x.price*x.qty)}</b></div>`).join(""):'<div class="empty">Seu carrinho está vazio.</div>';}
+function changeQty(id,d){const x=cart.find(p=>p.id===id),p=products.find(p=>p.id===id);if(!x||!p)return;if(d>0&&x.qty>=p.stock){alert("Estoque máximo disponível atingido.");return;}x.qty+=d;if(x.qty<=0)cart=cart.filter(p=>p.id!==id);updateCart();}
+function openCart(){document.getElementById("cartOverlay").classList.add("show")}function closeCart(){document.getElementById("cartOverlay").classList.remove("show")}
+function openCheckout(){if(!cart.length){alert("Adicione um produto ao carrinho primeiro.");return}closeCart();document.getElementById("checkoutModal").classList.add("show")}function closeCheckout(){document.getElementById("checkoutModal").classList.remove("show")}
+async function sendOrder(){
+ const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),cep=document.getElementById("customerCep").value.trim(),address=document.getElementById("customerAddress").value.trim();
+ if(!name||!phone||!cep||!address){alert("Preencha nome, WhatsApp, CEP e endereço.");return}
+ const btn=document.querySelector('#checkoutModal .primary');btn.disabled=true;btn.textContent="Registrando pedido...";
+ try{
+  const response=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,phone,address:`CEP ${cep} — ${address}`,items:cart.map(x=>({id:x.id,quantity:x.qty}))})});
+  const result=await response.json();if(!response.ok)throw new Error(result.error||"Não foi possível registrar o pedido.");
+  const lines=cart.map(x=>`• ${x.qty}x ${x.name} — ${money(x.price*x.qty)}`).join("\n");
+  const msg=`Olá! Registrei o pedido #${result.order_id} na Brisa & Conforto:\n\n${lines}\n\nTotal: ${money(result.total_cents/100)}\n\nCliente: ${name}\nWhatsApp: ${phone}\nCEP: ${cep}\nEndereço: ${address}\n\nPor favor, confirme o frete e envie as instruções de pagamento Pix.`;
+  cart=[];updateCart();closeCheckout();window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");
+  alert(`Pedido #${result.order_id} registrado. Pagamento pendente de confirmação.`);await loadProducts();
+ }catch(e){alert(e.message);}finally{btn.disabled=false;btn.textContent="Enviar pedido pelo WhatsApp";}
+}
+function openAdmin(){window.location.href="/admin/login"}function closeAdmin(){}
+const wa=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Olá! Gostaria de informações sobre os produtos da Brisa & Conforto.")}`;
+document.getElementById("whatsappFloat").href=wa;document.getElementById("footerWhats").href=wa;
+document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")renderProducts()});
+loadProducts();updateCart();
+</script>
+</body></html>
